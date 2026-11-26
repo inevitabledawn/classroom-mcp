@@ -2,7 +2,7 @@
   "name": "classroom-mcp",
   "version": "0.5.2",
   "description": "Student and teacher Google Classroom tools through an account-bound local MCP service.",
-  "license": "UNLICENSED",
+  "license": "AGPL-3.0-only",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/inevitabledawn/classroom-mcp.git"
@@ -13,6 +13,7 @@
     "classroom-local": "dist/cli.js"
   },
   "files": [
+    "LICENSE",
     "dist",
     "!dist/**/*.test.js",
     "!dist/**/*-fixture.js",

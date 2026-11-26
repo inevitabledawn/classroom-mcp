@@ -50,7 +50,7 @@ const allowed = [
 const text = /\.(js|json|md|py|swift|sha256)$/;
 const secret = /-----BEGIN [A-Z ]*PRIVATE KEY-----|\b(gh[pousr]_[A-Za-z0-9]{20,}|npm_[A-Za-z0-9]{20,}|ya29\.[A-Za-z0-9_-]{20,}|AIza[A-Za-z0-9_-]{30,})/;
 const required = [
-  'package.json', 'README.md', 'dist/cli.js', 'dist/mcp.js', 'dist/daemon.js', 'dist/mcp-server.js',
+  'package.json', 'README.md', 'LICENSE', 'dist/cli.js', 'dist/mcp.js', 'dist/daemon.js', 'dist/mcp-server.js',
   'native/extract-pdf.py', 'native/extract-office.py', 'native/extract-pdf.swift', 'native/extract-image.swift',
 ];
 
@@ -60,7 +60,7 @@ try {
   assert.equal(pkg.bin['classroom-mcp'], 'dist/cli.js');
   assert.equal(pkg.bin['classroom-local'], 'dist/cli.js');
   assert.equal(pkg.repository.url, 'git+https://github.com/inevitabledawn/classroom-mcp.git');
-  assert.equal(pkg.license, 'UNLICENSED');
+  assert.equal(pkg.license, 'AGPL-3.0-only');
   assert.match(await readFile(join(root, 'dist', 'cli.js'), 'utf8'), /^#!\/usr\/bin\/env node\n/);
   const readme = await readFile(join(root, 'README.md'), 'utf8');
   assert.doesNotMatch(readme, /\]\((?:docs|src|plugin|scripts|ops)\//, 'README has a relative repository link');
