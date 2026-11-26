@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-10-29T21:08:38.701069+00:00",
+  "scope": "Read-only observations of Classroom cloud resources with synthetic placeholders; presence does not prove authenticated sessions or tested backups.",
+  "instance": {
+    "name": "example-classroom-vm",
+    "status": "RUNNING",
+    "machineType": "https://www.googleapis.com/compute/v1/projects/example-classroom-project/zones/example-zone/machineTypes/e2-standard-2"
+  },
+  "disks": [
+    {
+      "name": "example-classroom-vm",
+      "status": "READY",
+      "sizeGb": "30"
+    },
+    {
+      "name": "classroom-state",
+      "status": "READY",
+      "sizeGb": "20"
+    }
+  ],
+  "computeSnapshotCount": 0,
+  "retainedState": {
+    "tenants": 2,
+    "profiles": 1,
+    "sessionTransferBackups": 1,
+    "rejectedTransfers": 0,
+    "operationRecords": 11,
+    "scanComplete": true,
+    "releaseDirectories": 3,
+    "authDatabaseDirectoryPresent": true,
+    "keycloakStateDirectoryPresent": true
+  },
+  "serviceAccountPolicies": [
+    {
+      "disabled": false,
+      "policyReadable": true,
+      "bindings": []
+    },
+    {
+      "disabled": false,
+      "policyReadable": true,
+      "bindings": [
+        {
+          "role": "roles/iam.workloadIdentityUser",
+          "memberCount": 1
+        }
+      ]
+    }
+  ],
+  "workloadIdentityPoolCount": 1,
+  "projectIamBindings": [
+    {
+      "role": "projects/example-classroom-project/roles/classroomDeployRead",
+      "memberCount": 1
+    },
+    {
+      "role": "roles/compute.instanceGroupManagerServiceAgent",
+      "memberCount": 1
+    },
+    {
+      "role": "roles/compute.serviceAgent",
+      "memberCount": 1
+    },
+    {
+      "role": "roles/owner",
+      "memberCount": 1
+    }
+  ],
+  "changesPerformed": []
+}

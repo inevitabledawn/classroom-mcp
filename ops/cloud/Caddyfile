@@ -1,0 +1,26 @@
+# Replace classroom.example.com with your deployment hostname before enabling cloud.
+classroom.example.com {
+    header {
+        Strict-Transport-Security "max-age=31536000"
+        X-Content-Type-Options nosniff
+        Referrer-Policy no-referrer
+        -Server
+    }
+    @identity path /auth/realms/classroom/protocol/openid-connect/* /auth/realms/classroom/login-actions/* /auth/realms/classroom/account/* /auth/resources/*
+    @discovery path /auth/realms/classroom/.well-known/openid-configuration /.well-known/oauth-authorization-server/auth/realms/classroom /.well-known/openid-configuration/auth/realms/classroom
+    handle @discovery {
+        root * /opt/classroom/app/ops/cloud
+        rewrite * /oauth-discovery.json
+        file_server
+    }
+    @mcp path /mcp /.well-known/oauth-protected-resource/mcp
+    handle @mcp {
+        reverse_proxy 127.0.0.1:47330
+    }
+    handle @identity {
+        reverse_proxy 127.0.0.1:8180
+    }
+    handle {
+        respond "Classroom cloud pilot: setup in progress." 503
+    }
+}

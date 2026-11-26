@@ -1,0 +1,15 @@
+node_modules/
+.publication/
+dist/
+build/
+.build/
+.work-backups/
+outputs/
+native/bin/
+.DS_Store
+.env
+.env.*
+*.pem
+*.key
+gha-creds-*.json
+__pycache__/

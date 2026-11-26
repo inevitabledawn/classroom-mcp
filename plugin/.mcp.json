@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "classroom-local": {
+      "command": "/bin/sh",
+      "args": ["./run.sh", "mcp"],
+      "cwd": "."
+    }
+  }
+}

@@ -1,0 +1,21 @@
+[Unit]
+Description=Classroom OAuth identity provider
+After=network-online.target postgresql@15-classroom.service
+Requires=postgresql@15-classroom.service
+Wants=network-online.target
+RequiresMountsFor=/var/lib/classroom
+StartLimitIntervalSec=300
+StartLimitBurst=3
+
+[Service]
+Type=simple
+ExecStart=/opt/classroom/app/ops/cloud/run-keycloak.sh
+ExecStop=/usr/bin/podman stop --time 45 classroom-keycloak
+ExecStopPost=-/usr/bin/podman rm --ignore classroom-keycloak
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=90
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "measuredAt": "2026-10-29T21:05:55.932Z",
+  "environment": {
+    "node": "v24.22.0",
+    "platform": "darwin",
+    "arch": "arm64"
+  },
+  "qualification": "Controlled synthetic acceptance: sampled process-tree RSS below 1 GiB and wall time below 180 seconds; not a universal peak-memory bound or historical OOM diagnosis.",
+  "limitations": [
+    "macOS does not accept the attempted RLIMIT_DATA setting (EINVAL); no hard macOS RSS cap is claimed.",
+    "Linux extractors set address/data/file limits; both platforms bound source bytes, units, image dimensions/pixels, extracted text and subprocess time.",
+    "Sampling can miss short-lived peaks. No browser profile, live account, model tokens or source contents are recorded."
+  ],
+  "rows": [
+    {
+      "scenario": "three-large-pdfs",
+      "complete": false,
+      "units": 131,
+      "elapsedMs": 1592,
+      "sampledPeakProcessTreeRssKiB": 509712,
+      "memorySamples": 75,
+      "files": [
+        {
+          "status": "text_extracted",
+          "complete": false,
+          "units": 100,
+          "warnings": [
+            "visual_review_required",
+            "page_limit_100"
+          ],
+          "size": 53117
+        },
+        {
+          "status": "text_extracted",
+          "complete": false,
+          "units": 25,
+          "warnings": [
+            "visual_review_required",
+            "page_limit_25"
+          ],
+          "size": 53117
+        },
+        {
+          "status": "text_extracted",
+          "complete": false,
+          "units": 6,
+          "warnings": [
+            "visual_review_required",
+            "page_limit_6"
+          ],
+          "size": 53117
+        }
+      ],
+      "adapterCalls": {
+        "session": 0,
+        "courses": 0,
+        "indexes": 0,
+        "assignments": 1,
+        "downloads": 3,
+        "writes": 0
+      }
+    },
+    {
+      "scenario": "office-long-text",
+      "complete": true,
+      "units": 1,
+      "elapsedMs": 59,
+      "sampledPeakProcessTreeRssKiB": 112800,
+      "memorySamples": 4,
+      "files": [
+        {
+          "status": "text_extracted",
+          "complete": true,
+          "units": 1,
+          "warnings": [
+            "office_images_are_embedded_media_not_rendered_pages",
+            "visual_review_required"
+          ],
+          "size": 865
+        }
+      ],
+      "adapterCalls": {
+        "session": 0,
+        "courses": 0,
+        "indexes": 0,
+        "assignments": 1,
+        "downloads": 1,
+        "writes": 0
+      }
+    },
+    {
+      "scenario": "office-oversized-xml",
+      "complete": false,
+      "units": 0,
+      "elapsedMs": 57,
+      "sampledPeakProcessTreeRssKiB": 111248,
+      "memorySamples": 4,
+      "files": [
+        {
+          "status": "unreadable",
+          "complete": false,
+          "units": 0,
+          "warnings": [
+            "extraction_failed"
+          ],
+          "size": 9559
+        }
+      ],
+      "adapterCalls": {
+        "session": 0,
+        "courses": 0,
+        "indexes": 0,
+        "assignments": 1,
+        "downloads": 1,
+        "writes": 0
+      }
+    }
+  ]
+}

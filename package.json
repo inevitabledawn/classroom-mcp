@@ -1,0 +1,62 @@
+{
+  "name": "classroom-mcp",
+  "version": "0.5.2",
+  "description": "Student and teacher Google Classroom tools through an account-bound local MCP service.",
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/inevitabledawn/classroom-mcp.git"
+  },
+  "type": "module",
+  "bin": {
+    "classroom-mcp": "dist/cli.js",
+    "classroom-local": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.test.js",
+    "!dist/**/*-fixture.js",
+    "native"
+  ],
+  "os": [
+    "darwin",
+    "linux"
+  ],
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "build": "./node_modules/node/bin/node scripts/build-native.mjs && ./node_modules/node/bin/node ./node_modules/typescript/bin/tsc",
+    "build:plugin": "npm run build && ./node_modules/node/bin/node scripts/build-plugin.mjs",
+    "build:teacher": "npm run build:plugin && ./node_modules/node/bin/node scripts/build-teacher.mjs",
+    "test:plugin": "npm run build:plugin && ./node_modules/node/bin/node scripts/test-plugin.mjs",
+    "typecheck": "./node_modules/node/bin/node ./node_modules/typescript/bin/tsc --noEmit",
+    "benchmark:preparation": "npm run build && ./node_modules/node/bin/node scripts/benchmark-preparation.mjs --compare",
+    "benchmark:workflows": "npm run build && ./node_modules/node/bin/node scripts/benchmark-workflows.mjs",
+    "benchmark:resources": "npm run build && ./node_modules/node/bin/node scripts/benchmark-resources.mjs",
+    "test": "npm run build && ./node_modules/node/bin/node --test dist/*.test.js",
+    "test:package": "./node_modules/node/bin/node scripts/test-package.mjs",
+    "test:content": "./node_modules/node/bin/node scripts/test-public-content.mjs",
+    "login": "npm run build && ./node_modules/node/bin/node dist/cli.js login",
+    "cloud:login": "npm run build && ./node_modules/node/bin/node ops/cloud/cloud-login.mjs",
+    "test:cloud-session": "npm run build && ./node_modules/node/bin/node --test ops/cloud/session-state.test.mjs",
+    "feasibility:login": "npm run build && ./node_modules/node/bin/node dist/feasibility.js login",
+    "probe": "npm run build && ./node_modules/node/bin/node dist/feasibility.js probe",
+    "daemon": "npm run build && ./node_modules/node/bin/node dist/cli.js daemon",
+    "classroom": "npm run build && ./node_modules/node/bin/node dist/cli.js",
+    "mcp": "./node_modules/node/bin/node dist/mcp.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/client": "2.3.1",
+    "@modelcontextprotocol/server": "2.3.1",
+    "fastify": "5.12.7",
+    "jose": "6.2.12",
+    "playwright": "1.64.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "24.13.6",
+    "node": "24.22.0",
+    "typescript": "7.0.2"
+  }
+}

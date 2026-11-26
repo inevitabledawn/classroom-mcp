@@ -1,0 +1,231 @@
+{
+  "schemaVersion": 2,
+  "measuredAt": "2026-10-29T21:05:49.604Z",
+  "environment": {
+    "node": "v24.22.0",
+    "platform": "darwin",
+    "arch": "arm64"
+  },
+  "before": {
+    "schemaVersion": 1,
+    "implementation": "legacy",
+    "fixture": "synthetic-two-page-pdf-v1",
+    "freshness": "Fresh instructions and selected bytes on every run; unchanged extraction may be reused.",
+    "limitations": [
+      "Synthetic adapter: browser navigation/download counts and live authentication latency are unmeasured.",
+      "Memory is sampled process-tree RSS including SDK/service, MCP child, extraction and ps; not a hard peak bound.",
+      "MCP responseBytes count JSON text payloads, not protocol frames. File/image bytes are separate; PNG reads do not establish visual review.",
+      "No client token usage or account quota data; response bytes are not billed tokens.",
+      "Only exact no-file/PDF success workflows; ambiguous lookup, topic and teacher costs remain outside this slice."
+    ],
+    "rows": [
+      {
+        "workflow": "exact-no-files",
+        "cache": "cold",
+        "mcpCalls": 1,
+        "restCalls": 1,
+        "responseBytes": 267,
+        "extractionCalls": 0,
+        "localTextReads": 0,
+        "localVisualReads": 0,
+        "localTextBytes": 0,
+        "localVisualBytes": 0,
+        "evidenceSha256": "cce27c5f4eff0ed8812caac81cbed215e4f1ddafd68d043573cb0a52157b9e1a",
+        "elapsedMs": 40,
+        "sampledPeakProcessTreeRssKiB": 191248,
+        "memorySamples": 4,
+        "adapterCalls": {
+          "session": 1,
+          "courses": 0,
+          "indexes": 0,
+          "assignments": 1,
+          "downloads": 0,
+          "writes": 0
+        }
+      },
+      {
+        "workflow": "exact-no-files",
+        "cache": "warm",
+        "mcpCalls": 1,
+        "restCalls": 1,
+        "responseBytes": 267,
+        "extractionCalls": 0,
+        "localTextReads": 0,
+        "localVisualReads": 0,
+        "localTextBytes": 0,
+        "localVisualBytes": 0,
+        "evidenceSha256": "cce27c5f4eff0ed8812caac81cbed215e4f1ddafd68d043573cb0a52157b9e1a",
+        "elapsedMs": 2,
+        "sampledPeakProcessTreeRssKiB": 200704,
+        "memorySamples": 2,
+        "adapterCalls": {
+          "session": 1,
+          "courses": 0,
+          "indexes": 0,
+          "assignments": 1,
+          "downloads": 0,
+          "writes": 0
+        }
+      },
+      {
+        "workflow": "exact-pdf",
+        "cache": "cold",
+        "mcpCalls": 3,
+        "restCalls": 3,
+        "responseBytes": 1029,
+        "extractionCalls": 1,
+        "localTextReads": 1,
+        "localVisualReads": 2,
+        "localTextBytes": 395,
+        "localVisualBytes": 66514,
+        "evidenceSha256": "9779d0330e243a9eb29c91222c56eef8a010a198db5e77d48f0f261e39306c45",
+        "elapsedMs": 184,
+        "sampledPeakProcessTreeRssKiB": 286000,
+        "memorySamples": 11,
+        "adapterCalls": {
+          "session": 2,
+          "courses": 0,
+          "indexes": 0,
+          "assignments": 2,
+          "downloads": 1,
+          "writes": 0
+        }
+      },
+      {
+        "workflow": "exact-pdf",
+        "cache": "warm",
+        "mcpCalls": 3,
+        "restCalls": 3,
+        "responseBytes": 1037,
+        "extractionCalls": 1,
+        "localTextReads": 1,
+        "localVisualReads": 2,
+        "localTextBytes": 395,
+        "localVisualBytes": 66514,
+        "evidenceSha256": "9779d0330e243a9eb29c91222c56eef8a010a198db5e77d48f0f261e39306c45",
+        "elapsedMs": 155,
+        "sampledPeakProcessTreeRssKiB": 289664,
+        "memorySamples": 10,
+        "adapterCalls": {
+          "session": 2,
+          "courses": 0,
+          "indexes": 0,
+          "assignments": 2,
+          "downloads": 1,
+          "writes": 0
+        }
+      }
+    ]
+  },
+  "after": {
+    "schemaVersion": 1,
+    "implementation": "macro",
+    "fixture": "synthetic-two-page-pdf-v1",
+    "freshness": "Fresh instructions and selected bytes on every run; unchanged extraction may be reused.",
+    "limitations": [
+      "Synthetic adapter: browser navigation/download counts and live authentication latency are unmeasured.",
+      "Memory is sampled process-tree RSS including SDK/service, MCP child, extraction and ps; not a hard peak bound.",
+      "MCP responseBytes count JSON text payloads, not protocol frames. File/image bytes are separate; PNG reads do not establish visual review.",
+      "No client token usage or account quota data; response bytes are not billed tokens.",
+      "Only exact no-file/PDF success workflows; ambiguous lookup, topic and teacher costs remain outside this slice."
+    ],
+    "rows": [
+      {
+        "workflow": "exact-no-files",
+        "cache": "cold",
+        "mcpCalls": 1,
+        "restCalls": 1,
+        "responseBytes": 2258,
+        "extractionCalls": 0,
+        "localTextReads": 0,
+        "localVisualReads": 0,
+        "localTextBytes": 0,
+        "localVisualBytes": 0,
+        "evidenceSha256": "cce27c5f4eff0ed8812caac81cbed215e4f1ddafd68d043573cb0a52157b9e1a",
+        "elapsedMs": 98,
+        "sampledPeakProcessTreeRssKiB": 195296,
+        "memorySamples": 7,
+        "adapterCalls": {
+          "session": 2,
+          "courses": 0,
+          "indexes": 0,
+          "assignments": 1,
+          "downloads": 0,
+          "writes": 0
+        }
+      },
+      {
+        "workflow": "exact-no-files",
+        "cache": "warm",
+        "mcpCalls": 1,
+        "restCalls": 1,
+        "responseBytes": 2258,
+        "extractionCalls": 0,
+        "localTextReads": 0,
+        "localVisualReads": 0,
+        "localTextBytes": 0,
+        "localVisualBytes": 0,
+        "evidenceSha256": "cce27c5f4eff0ed8812caac81cbed215e4f1ddafd68d043573cb0a52157b9e1a",
+        "elapsedMs": 63,
+        "sampledPeakProcessTreeRssKiB": 206256,
+        "memorySamples": 5,
+        "adapterCalls": {
+          "session": 2,
+          "courses": 0,
+          "indexes": 0,
+          "assignments": 1,
+          "downloads": 0,
+          "writes": 0
+        }
+      },
+      {
+        "workflow": "exact-pdf",
+        "cache": "cold",
+        "mcpCalls": 1,
+        "restCalls": 1,
+        "responseBytes": 4976,
+        "extractionCalls": 1,
+        "localTextReads": 0,
+        "localVisualReads": 2,
+        "localTextBytes": 0,
+        "localVisualBytes": 66514,
+        "evidenceSha256": "9779d0330e243a9eb29c91222c56eef8a010a198db5e77d48f0f261e39306c45",
+        "elapsedMs": 195,
+        "sampledPeakProcessTreeRssKiB": 251952,
+        "memorySamples": 11,
+        "adapterCalls": {
+          "session": 2,
+          "courses": 0,
+          "indexes": 0,
+          "assignments": 1,
+          "downloads": 1,
+          "writes": 0
+        }
+      },
+      {
+        "workflow": "exact-pdf",
+        "cache": "warm",
+        "mcpCalls": 1,
+        "restCalls": 1,
+        "responseBytes": 4976,
+        "extractionCalls": 0,
+        "localTextReads": 0,
+        "localVisualReads": 2,
+        "localTextBytes": 0,
+        "localVisualBytes": 66514,
+        "evidenceSha256": "9779d0330e243a9eb29c91222c56eef8a010a198db5e77d48f0f261e39306c45",
+        "elapsedMs": 114,
+        "sampledPeakProcessTreeRssKiB": 220192,
+        "memorySamples": 8,
+        "adapterCalls": {
+          "session": 2,
+          "courses": 0,
+          "indexes": 0,
+          "assignments": 1,
+          "downloads": 1,
+          "writes": 0
+        }
+      }
+    ]
+  }
+}

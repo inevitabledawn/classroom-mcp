@@ -1,0 +1,11 @@
+[Unit]
+Description=Sample Classroom worker memory every 15 seconds
+
+[Timer]
+OnBootSec=5s
+OnUnitInactiveSec=15s
+AccuracySec=1s
+Unit=classroom-memory.service
+
+[Install]
+WantedBy=timers.target

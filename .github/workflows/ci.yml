@@ -1,0 +1,46 @@
+name: Local verification
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: classroom-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24.22.0
+          cache: npm
+      - run: sudo apt-get update -qq && sudo apt-get install -y poppler-utils
+      - run: npm ci --no-audit --no-fund
+      - run: npm audit --omit=dev --audit-level=moderate
+      - run: npm run typecheck
+      - run: npm run test:content
+      - name: Allow the installed Chromium to create its sandbox
+        shell: bash
+        run: |
+          chromium_path=$(readlink -f /usr/bin/chromium)
+          [[ "$chromium_path" =~ ^/[A-Za-z0-9_./-]+$ ]]
+          test -x "$chromium_path"
+          ls -l "$chromium_path"
+          printf 'abi <abi/4.0>,\ninclude <tunables/global>\nprofile classroom-ci-chromium "%s" flags=(unconfined) {\n  userns,\n}\n' "$chromium_path" > /tmp/classroom-ci-chromium
+          sudo install -m 0644 /tmp/classroom-ci-chromium /etc/apparmor.d/classroom-ci-chromium
+          sudo apparmor_parser -r /etc/apparmor.d/classroom-ci-chromium
+      - run: npm run test:cloud-session
+      - run: npm test
+      - run: npm run test:package
+      - run: ./node_modules/node/bin/node scripts/benchmark-preparation.mjs --compare
+      - run: ./node_modules/node/bin/node scripts/benchmark-workflows.mjs
+      - run: ./node_modules/node/bin/node scripts/benchmark-resources.mjs
+      - run: npm run test:plugin
+      - run: python3 ops/cloud/test-bind-user.py && python3 ops/cloud/test-extract-release.py
+      - run: python3 ops/cloud/test-memory-report.py
+      - run: for script in ops/cloud/*.sh; do bash -n "$script"; done

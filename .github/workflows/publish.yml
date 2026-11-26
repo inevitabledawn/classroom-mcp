@@ -1,0 +1,38 @@
+name: Publish to npm
+on:
+  release:
+    types: [published]
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: npm-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    # GitHub-hosted ARM64 runner: builds the macOS native helpers that the tarball ships.
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24.22.0
+          registry-url: https://registry.npmjs.org
+      - run: npm ci --no-audit --no-fund
+      - name: Verify release tag matches package version
+        run: test "v$(node -p 'require("./package.json").version')" = "$GITHUB_REF_NAME"
+      - run: npm test
+      - run: npm run test:package
+        env:
+          CLASSROOM_NATIVE_ARCH: arm64
+      - name: Publish with Trusted Publishing
+        env:
+          PRIVATE_REPOSITORY: ${{ github.event.repository.private }}
+        run: |
+          # npm rejects provenance from private source repositories (E422).
+          if [ "$PRIVATE_REPOSITORY" = "true" ]; then
+            npm publish --access public --provenance=false
+          else
+            npm publish --access public
+          fi

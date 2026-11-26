@@ -1,0 +1,37 @@
+# Replace classroom.example.com with the deployment hostname before enabling cloud.
+[Unit]
+Description=Subject-routed Classroom MCP entrypoint
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+DynamicUser=true
+WorkingDirectory=/opt/classroom/app
+Environment=CLASSROOM_REMOTE_PORT=47330
+Environment=CLASSROOM_RESOURCE=https://classroom.example.com/mcp
+Environment=CLASSROOM_ISSUER=https://classroom.example.com/auth/realms/classroom
+Environment=CLASSROOM_JWKS=https://classroom.example.com/auth/realms/classroom/protocol/openid-connect/certs
+Environment=CLASSROOM_ROUTES_FILE=/run/classroom-router/routes.json
+RuntimeDirectory=classroom-router
+ExecStartPre=+/usr/bin/install -m 0444 /etc/classroom/routes.json /run/classroom-router/routes.json
+ExecStart=/opt/classroom/node/bin/node dist/remote-mcp.js
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=160
+UMask=0077
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+NoNewPrivileges=true
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+LimitCORE=0
+MemoryMax=256M
+TasksMax=64
+
+[Install]
+WantedBy=multi-user.target

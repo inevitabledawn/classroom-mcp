@@ -1,0 +1,32 @@
+[Unit]
+Description=Authenticated MCP endpoint for Classroom worker %i
+After=network-online.target classroom@%i.service
+Requires=classroom@%i.service
+
+[Service]
+User=classroom-%i
+Group=classroom-%i
+WorkingDirectory=/opt/classroom/app
+EnvironmentFile=/etc/classroom/%i.env
+EnvironmentFile=/etc/classroom/%i-oauth.env
+ExecStart=/opt/classroom/node/bin/node dist/remote-mcp.js
+Restart=on-failure
+RestartSec=10
+UMask=0077
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+NoNewPrivileges=true
+CapabilityBoundingSet=
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+MemoryMax=384M
+TasksMax=64
+LimitCORE=0
+
+[Install]
+WantedBy=multi-user.target

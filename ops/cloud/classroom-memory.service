@@ -1,0 +1,16 @@
+[Unit]
+Description=Non-secret Classroom worker memory snapshots
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /opt/classroom/app/ops/cloud/memory-report.py
+RuntimeDirectory=classroom-memory
+RuntimeDirectoryMode=0755
+RuntimeDirectoryPreserve=yes
+UMask=0022
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+NoNewPrivileges=true
+ReadWritePaths=/run/classroom-memory
+TimeoutStartSec=45

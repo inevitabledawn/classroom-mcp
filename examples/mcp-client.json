@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "classroom-local": {
+      "command": "/ABSOLUTE/PATH/TO/Classroom/node_modules/node/bin/node",
+      "args": ["/ABSOLUTE/PATH/TO/Classroom/dist/mcp.js"]
+    }
+  }
+}
