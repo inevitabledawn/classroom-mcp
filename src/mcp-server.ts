@@ -12,7 +12,7 @@ import { resolutionInput } from './resolution.js';
 import { reviewInput } from './review.js';
 
 export function createMcpServer(client: Pick<LocalClient, 'request'> = new LocalClient(), role: Role = roleFromEnv(process.env.CLASSROOM_ROLE)) {
-const server = new McpServer({ name: 'classroom-local', version: '0.5.2' }, { instructions:
+const server = new McpServer({ name: 'classroom-local', version: '0.5.3' }, { instructions:
   'Do not routinely call health or session before reads: read tools verify the account themselves. Use health only to diagnose availability. ' +
   (role === 'student' ? 'Use upcoming once for cross-course deadlines; do not fan out assignment details. For one known assignment and explicitly selected files use prepare_assignment; it returns inline source content or the same durable operation handle. For instructions alone use assignment with view:materials; full assignment is for current submission state. Reuse IDs and returned results within the task. Use prepare_context once for an explicitly requested multi-file topic bundle. ' : 'Use teacher_submissions for grade summaries and teacher_submission only for selected work. Student tools are unavailable. ') +
   'Operations wait up to 25 seconds by default; poll sequentially using the same operation ID. Never restart a pending operation or change its idempotency key to retry. ' +

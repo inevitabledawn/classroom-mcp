@@ -1,11 +1,15 @@
 {
   "name": "classroom-mcp",
-  "version": "0.5.2",
+  "version": "0.5.3",
   "description": "Student and teacher Google Classroom tools through an account-bound local MCP service.",
   "license": "AGPL-3.0-only",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/inevitabledawn/classroom-mcp.git"
+  },
+  "homepage": "https://github.com/inevitabledawn/classroom-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/inevitabledawn/classroom-mcp/issues"
   },
   "type": "module",
   "bin": {

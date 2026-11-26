@@ -4,7 +4,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { Role } from './private.js';
 
-export const version = '0.5.2';
+export const version = '0.5.3';
 export const externalMutation = (method: string, path: string) => {
   const pathname = path.split(/[?#]/, 1)[0];
   return method === 'POST' && (/\/submission\/(?:attachments|turn-in)$|\/submissions\/[^/]+\/(?:grade|return)$/.test(pathname) || /^\/teacher\/courses\/[^/]+\/assignments$/.test(pathname));

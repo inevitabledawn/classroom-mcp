@@ -27,7 +27,7 @@ When resolving an assignment with an ambiguous title, call `resolve_assignment`.
 
 ---
 
-## Teacher tools (0.5.2)
+## Teacher tools (0.5.3)
 
 Teacher mode provides 14 tools dedicated to course navigation, student submission inspection, bounded review preparation, local feedback formulation, grade recording, and work return.
 

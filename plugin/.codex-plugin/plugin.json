@@ -1,6 +1,6 @@
 {
   "name": "classroom-local",
-  "version": "0.5.2",
+  "version": "0.5.3",
   "description": "Student and teacher Google Classroom tools through an account-bound local MCP service.",
   "mcpServers": "./.mcp.json",
   "skills": "./skills/"

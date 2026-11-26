@@ -14,7 +14,7 @@ test('runtime identity is visible on reads and rejects adapter mismatch before b
     const health = await app.inject({ url: '/health', headers });
     assert.match(String(health.headers['x-classroom-build']), /^[a-f0-9]{64}$/);
     assert.equal(health.headers['x-classroom-role'], 'student');
-    assert.equal(health.json().version, '0.5.2');
+    assert.equal(health.json().version, '0.5.3');
     for (const extra of [{ 'x-classroom-role': 'teacher' }, { 'x-classroom-build': '0'.repeat(64) }]) {
       const reply = await app.inject({ url: '/courses', headers: { ...headers, ...extra } });
       assert.equal(reply.statusCode, 409);

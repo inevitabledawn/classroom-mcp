@@ -12,4 +12,4 @@ The public repository is [inevitabledawn/classroom-mcp](https://github.com/inevi
 
 ## License and warranty
 
-The source repository is licensed under `AGPL-3.0-only` (GNU Affero General Public License version 3 only), copyright 2026 inevitabledawn; the full text is in [LICENSE](LICENSE). The license provides no security warranty or fitness claim. The published `classroom-mcp@0.5.2` npm tarball remains `UNLICENSED` because it predates the license change, so no reuse license is granted for that tarball until a future release. See the README for the functional limits and acceptance status.
+The source repository is licensed under `AGPL-3.0-only` (GNU Affero General Public License version 3 only), copyright 2026 inevitabledawn; the full text is in [LICENSE](LICENSE). The license provides no security warranty or fitness claim. The published `classroom-mcp@0.5.2` npm tarball remains `UNLICENSED` because it predates the license change, so no reuse license is granted for that tarball; `0.5.3` and later releases carry AGPL-3.0-only. See the README for the functional limits and acceptance status.

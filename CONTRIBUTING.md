@@ -45,4 +45,4 @@ Explain the triggering problem, resulting behavior, tests and remaining limitati
 
 Keep the [README](README.md) and [documentation index](docs/README.md) current when setup, capabilities or acceptance change. A dated receipt is evidence for its recorded build, not a current claim.
 
-CI verifies pull requests and `main`; it does not deploy. Retained cloud tooling is outside routine local cleanup. The source repository is licensed under `AGPL-3.0-only`; the published `classroom-mcp@0.5.2` npm tarball remains `UNLICENSED` until a future release.
+CI verifies pull requests and `main`; it does not deploy. Retained cloud tooling is outside routine local cleanup. The source repository is licensed under `AGPL-3.0-only`; the published `classroom-mcp@0.5.2` npm tarball remains `UNLICENSED`, while `0.5.3` and later releases carry AGPL-3.0-only.
